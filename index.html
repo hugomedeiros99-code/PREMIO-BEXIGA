@@ -3,359 +3,326 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102d4b">
 <title>Bexiga Premiada | Tecnohold</title>
 <style>
-:root{--bg:#f3f6fa;--line:#dce4ed;--blue:#1769aa;--green:#16845d;--gold:#b77b16}
+:root{--bg:#f3f6fa;--card:#fff;--text:#17283b;--muted:#667789;--line:#dce4ed;--zone:#f8fafc;--rev:#fffaf0;--blue:#1769aa;--shadow:0 5px 18px #18324b12}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#17283b;font:15px Arial,sans-serif}
-header{background:linear-gradient(120deg,#102d4b,#1769aa);color:white;text-align:center;padding:28px 15px}
-header h1{margin:7px}
-main{max-width:960px;margin:22px auto;padding:0 14px}
-.card,.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:15px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#102d4b,#1769aa);color:#fff;text-align:center;padding:30px 16px 26px}
+header .eyebrow{font-size:12px;letter-spacing:2px;font-weight:bold;opacity:.85}
+header h1{font-size:clamp(27px,5vw,38px);margin:7px 0 2px}
+header p{margin:0;opacity:.9}
+main{width:min(960px,calc(100% - 28px));margin:22px auto 35px;display:grid;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.stat{padding:14px;text-align:center}
+.stat small{display:block;color:var(--muted)}
+.stat strong{font-size:27px;display:block}
+.card{padding:20px}
 h2{font-size:19px;margin:0 0 14px}
-.muted{color:#687789;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
-.stat{text-align:center}
-.stat small{display:block;color:#687789}
-.stat strong{font-size:25px}
-input,select{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:8px;font:inherit}
-label{display:block;font-weight:bold;margin:10px 0 5px}
-.row{display:grid;grid-template-columns:1fr 160px 38px;gap:8px;margin:8px 0}
-button{padding:11px 14px;border:0;border-radius:8px;cursor:pointer;font-weight:bold;font-size:14px}
-.primary{background:#1769aa;color:white}
-.secondary{background:#e9eff5;color:#20364c}
-.danger{background:#a93232;color:white}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.muted{color:var(--muted);font-size:13px}
+label{display:block;font-weight:600}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd6e2;border-radius:8px;background:#fff;color:var(--text);font:inherit}
+input:focus,select:focus{outline:2px solid #8abce7;border-color:var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr) 38px;gap:9px;margin:9px 0;align-items:center}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:700}
+button:focus-visible{outline:3px solid #8abce7;outline-offset:2px}
+.primary{background:#1769aa;color:#fff}.secondary{background:#eaf0f6;color:#20364d}.danger{background:#a93242;color:#fff}.smallbtn{padding:7px 10px;font-size:13px}.seller-mode main{max-width:760px}
+button:disabled{cursor:not-allowed;opacity:.5}
 .prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.prize{text-align:center;color:white;padding:14px 5px;border-radius:10px;font-weight:bold}
-.prize b{display:block;font-size:25px}
+.prize{text-align:center;padding:15px 8px;border-radius:11px;color:#fff;font-weight:bold}
+.prize b{display:block;font-size:25px}.prize small{display:block;font-weight:normal;opacity:.95}
 .p50{background:#1769aa}.p60{background:#16845d}.p70{background:#b77b16}
-#balloons{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;min-height:150px;padding:22px 8px;background:#f6f8fb;border:1px dashed var(--line);border-radius:12px}
-.balloon{width:88px;height:112px;border-radius:50% 50% 47% 47%;position:relative;color:white;font-size:25px;box-shadow:inset -10px -9px 15px #0003,inset 8px 8px 12px #ffffff88;animation:float 2.5s infinite;display:flex;align-items:center;justify-content:center}
+.gamehead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+#balloons{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:22px;min-height:180px;padding:25px 8px;margin-top:10px;background:var(--zone);border:1px dashed var(--line);border-radius:12px}
+.balloon{width:94px;height:119px;border-radius:50% 50% 47% 47%;position:relative;color:#fff;text-shadow:0 2px 3px #0006;font-size:25px;box-shadow:inset -12px -10px 18px #0003,inset 8px 8px 15px #ffffff8c,0 8px 12px #0002;animation:float 2.6s ease-in-out infinite;transition:transform .18s;display:flex;align-items:center;justify-content:center}
+.balloon:before{content:"";position:absolute;width:22px;height:43px;border-radius:50%;background:#ffffff55;top:13px;left:15px;transform:rotate(22deg)}
 .balloon:after{content:"";position:absolute;bottom:-10px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid var(--tail)}
-.balloon:disabled{opacity:.3;filter:grayscale(1);animation:none}
-@keyframes float{50%{transform:translateY(-7px)}}
-#reveal{display:none;text-align:center;background:#fff9e8;border:2px solid #e1b84d;border-radius:12px;padding:18px;margin-top:12px}
-.amount{font-size:40px;font-weight:900;color:#b77b16}
-.historyrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
-footer{text-align:center;color:#687789;font-size:12px;padding:15px}
-@media(max-width:550px){.row{grid-template-columns:1fr 105px 35px}.balloon{width:76px;height:100px}.stat strong{font-size:20px}.card{padding:14px}}
-@media print{.no-print{display:none!important}}
+.balloon:hover{transform:scale(1.08)}.balloon:disabled{opacity:.25;filter:grayscale(1);animation:none;cursor:default}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+#reveal{display:none;text-align:center;background:var(--rev);border:2px solid #e1b84d;border-radius:13px;padding:20px;margin-top:12px}
+#reveal .amount,.amount{font-size:42px;font-weight:900;color:#c98a00}
+.history{display:grid;gap:6px}.historyrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 2px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:5px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 105px minmax(0,1fr) 36px}.card{padding:14px}.balloon{width:82px;height:105px}.stat strong{font-size:21px}.actions button{flex:1 1 auto}}
+@media(max-width:380px){.row{grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr) 34px;gap:5px}.row input{padding:9px 7px}}
+@media print{.no-print{display:none!important}body{background:#fff;color:#000}.card,.stat{box-shadow:none}}
 </style>
 </head>
 <body>
 <header>
-<div>TECNOHOLD • CAMPANHA COMERCIAL</div>
-<h1>🎈 Bexiga Premiada</h1>
-<p>Vendeu, conquistou, estourou, ganhou!</p>
+  <div class="eyebrow">TECNOHOLD • CAMPANHA COMERCIAL</div>
+  <h1>🎈 Bexiga Premiada</h1>
+  <p>Vendeu, conquistou, estourou, ganhou!</p>
 </header>
 <main>
-<section class="stats">
-<div class="stat"><small>Vendedores</small><strong id="statSellers">0</strong></div>
-<div class="stat"><small>Bexigas</small><strong id="statBalloons">0</strong></div>
-<div class="stat"><small>Prêmios entregues</small><strong id="statPaid">0</strong></div>
-</section>
-
-<section class="card no-print">
-<h2>1. Painel do RH</h2>
-<label>Nome da rodada</label>
-<input id="roundName" value="Dezembro/2026">
-<p class="muted">Cada R$ 50.000 completos gera uma bexiga.</p>
-<div id="sellerRows"></div>
-<div class="actions">
-<button class="secondary" id="addSeller">＋ Adicionar vendedor</button>
-<button class="primary" id="generate">Gerar / atualizar bexigas</button>
-</div>
-<p class="muted">Os dados ficam salvos neste navegador.</p>
-</section>
-
-<section class="card">
-<h2>2. Escolha o vendedor e estoure!</h2>
-<label>Vendedor</label>
-<select id="sellerSelect"></select>
-<p class="muted" id="remaining"></p>
-<div id="balloons">Cadastre os vendedores para começar.</div>
-<div id="reveal">
-<div style="font-size:32px">🎉 🏆 🎊</div>
-<strong>PRÊMIO REVELADO</strong>
-<div id="winner"></div>
-<div class="amount" id="amount"></div>
-<div>Parabéns pela conquista!</div>
-</div>
-</section>
-
-<section class="card">
-<h2>3. Prêmios desta rodada</h2>
-<div class="prizes">
-<div class="prize p50">Prêmio<b>R$ 50</b><small id="pr50"></small></div>
-<div class="prize p60">Prêmio<b>R$ 60</b><small id="pr60"></small></div>
-<div class="prize p70">Prêmio<b>R$ 70</b><small id="pr70"></small></div>
-</div>
-<p class="muted">Distribuição: 50% de R$ 50, 30% de R$ 60 e 20% de R$ 70. Sorteio aleatório e sem reposição.</p>
-</section>
-
-<section class="card">
-<h2>4. Histórico da rodada</h2>
-<strong id="totalMoney">Total: R$ 0</strong>
-<div id="history"></div>
-<div class="actions no-print">
-<button class="primary" id="export">📥 Gerar relatório CSV</button>
-<button class="secondary" id="print">Imprimir</button>
-<button class="danger" id="reset">Reiniciar sorteio</button>
-<button class="primary" id="newRound">Nova rodada</button>
-</div>
-</section>
-
-<section class="card" id="pastCard" style="display:none">
-<h2>Rodadas anteriores</h2>
-<div id="past"></div>
-</section>
-<footer>TECNOHOLD • Bexiga Premiada</footer>
+  <section class="stats">
+    <div class="stat"><small>Vendedores</small><strong id="statSellers">0</strong></div>
+    <div class="stat"><small>Bexigas da rodada</small><strong id="statBalloons">0</strong></div>
+    <div class="stat"><small>Prêmios entregues</small><strong id="statPaid">0</strong></div>
+  </section>
+  <section class="card no-print">
+    <h2>1. Painel — rodada, vendedores e faturamento</h2>
+    <label for="roundName" class="muted">Nome da rodada (ex.: Dezembro/2026)</label>
+    <input id="roundName" placeholder="Nome da rodada" style="margin:4px 0 10px">
+    <p class="muted">Cada R$ 50.000 completos gera uma bexiga. Ex.: R$ 60.000 = 1; R$ 100.000 = 2.</p>
+    <div id="sellerRows"></div>
+    <div class="actions">
+      <button class="secondary" id="addSeller" type="button">＋ Adicionar vendedor</button>
+      <button class="primary" id="generate" type="button">Gerar / atualizar bexigas</button>
+    </div>
+    <p class="muted" style="margin-top:10px">Os dados ficam salvos neste navegador. Gerar novamente reinicia o sorteio da rodada.</p>
+  </section>
+  <section class="card">
+    <div class="gamehead"><h2 style="margin:0">2. Escolha o vendedor e estoure!</h2><span class="muted" id="remaining">Aguardando cadastro</span></div>
+    <div style="margin-top:12px">
+      <label for="sellerSelect" class="muted">Vendedor</label>
+      <select id="sellerSelect"><option value="">Cadastre os vendedores primeiro</option></select>
+    </div>
+    <div id="balloons"><span class="muted">O RH deve gerar as bexigas para começar.</span></div>
+    <div id="reveal">
+      <div style="font-size:36px">🎉 🎊 🏆</div>
+      <div class="muted">PRÊMIO REVELADO</div>
+      <div id="winner" style="font-size:20px;font-weight:bold"></div>
+      <div class="amount" id="amount"></div>
+      <div>Parabéns pela conquista!</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>3. Prêmios desta rodada</h2>
+    <div class="prizes">
+      <div class="prize p50"><span>Prêmio</span><b>R$ 50</b><small id="pr50"></small></div>
+      <div class="prize p60"><span>Prêmio</span><b>R$ 60</b><small id="pr60"></small></div>
+      <div class="prize p70"><span>Prêmio</span><b>R$ 70</b><small id="pr70"></small></div>
+    </div>
+    <p class="muted" style="margin:12px 0 0">Distribuição aproximada: 50% de R$ 50, 30% de R$ 60 e 20% de R$ 70. Os prêmios são embaralhados e sorteados sem reposição dentro de cada sorteio individual.</p>
+  </section>
+  <section class="card">
+    <div class="gamehead"><h2 style="margin:0">4. Histórico desta rodada</h2><strong id="totalMoney">Total: R$ 0</strong></div>
+    <div id="history" class="history" style="margin-top:10px"></div>
+    <h3 style="font-size:16px;margin:18px 0 6px">Enviar resultado individual</h3>
+    <p class="muted">Cadastre o WhatsApp de cada vendedor e envie o link individual. O vendedor fará o sorteio no próprio celular e enviará a devolutiva diretamente para você.</p>
+    <div id="sellerShare" class="history"></div>
+    <div class="actions no-print">
+      <button class="secondary" id="export" type="button">Gerar relatório CSV</button>
+      <button class="secondary" id="print" type="button">Imprimir</button>
+      <button class="danger" id="reset" type="button">Reiniciar sorteio</button>
+      <button class="primary" id="newRound" type="button">Encerrar rodada e iniciar nova</button>
+    </div>
+  </section>
+  <section class="card" id="pastCard" style="display:none">
+    <h2>Rodadas anteriores</h2><div id="past" class="history"></div>
+  </section>
+  <footer>TECNOHOLD • Bexiga Premiada • Aplicativo de campanha comercial</footer>
 </main>
-
 <script>
-(()=>{
+(() => {
 'use strict';
-const $=id=>document.getElementById(id);
-const KEY='bexiga-premiada-v4';
+const $=id=>document.getElementById(id),KEY='bexiga-premiada-v3',OLD_KEY='bexiga-premiada-v2';
 const colors=['#e83f58','#2684db','#18a66a','#efa52c','#9658ce','#ec65a6','#16a0a6'];
 let S;
-
 const R=()=>S.rounds[S.cur];
-const money=n=>'R$ '+Number(n||0).toLocaleString('pt-BR');
+const money=v=>'R$ '+Number(v||0).toLocaleString('pt-BR');
 const total=r=>r.people.reduce((s,p)=>s+p.count,0);
-const paid=r=>r.history.reduce((s,h)=>s+h.prize,0);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function save(){
-try{localStorage.setItem(KEY,JSON.stringify(S))}
-catch(e){alert('Não foi possível salvar os dados neste navegador.')}
-}
-
+const paid=r=>r.history.reduce((s,x)=>s+x.prize,0);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){note('Não foi possível salvar neste navegador.')}}
 function load(){
-try{
-const x=JSON.parse(localStorage.getItem(KEY)||'null');
-if(!x||!Array.isArray(x.rounds)||!x.rounds.length)return null;
-x.cur=Math.min(Math.max(0,Number(x.cur)||0),x.rounds.length-1);
-x.rounds.forEach(r=>{
-r.people=Array.isArray(r.people)?r.people:[];
-r.history=Array.isArray(r.history)?r.history:[];
-r.pool=Array.isArray(r.pool)?r.pool:[];
-r.pos=Number(r.pos)||0;
-});
-return x;
-}catch(e){return null}
+ try{
+  const raw=localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY);if(!raw)return null;
+  const d=JSON.parse(raw);if(!d||!Array.isArray(d.rounds)||!d.rounds.length)return null;
+  d.cur=Math.min(Math.max(0,Number(d.cur)||0),d.rounds.length-1);
+  d.rounds.forEach((r,i)=>{
+   r.n=Number(r.n)||i+1;r.name=r.name||('Rodada '+r.n);
+   r.people=Array.isArray(r.people)?r.people:[];r.history=Array.isArray(r.history)?r.history:[];
+   r.pool=Array.isArray(r.pool)?r.pool:[];r.pos=Math.max(0,Number(r.pos)||0);
+   r.people.forEach((p,j)=>{p.id=String(p.id??j);p.name=p.name||('Vendedor '+(j+1));p.sales=Number(p.sales)||0;p.count=Number(p.count)||0;p.done=Number(p.done)||0;p.phone=p.phone||''});
+  });return d;
+ }catch(e){return null}
 }
-
-function shuffle(a){
-for(let i=a.length-1;i>0;i--){
-const j=Math.floor(Math.random()*(i+1));
-[a[i],a[j]]=[a[j],a[i]];
+function randomNumber(){try{const v=new Uint32Array(1);crypto.getRandomValues(v);return v[0]/4294967296}catch(e){return Math.random()}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(randomNumber()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function prizeCounts(n){const high=Math.round(n*.20),mid=Math.round(n*.30);return{50:n-high-mid,60:mid,70:high}}
+function makePool(r){const c=prizeCounts(total(r));r.pool=shuffle([...Array(c[50]).fill(50),...Array(c[60]).fill(60),...Array(c[70]).fill(70)]);r.pos=0}
+function note(msg){
+ let e=$('note');if(!e){e=document.createElement('div');e.id='note';e.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#102d4b;color:#fff;padding:11px 16px;border-radius:10px;z-index:99;font-size:14px;max-width:90%;text-align:center';document.body.appendChild(e)}
+ e.textContent=msg;e.style.display='block';clearTimeout(e._timer);e._timer=setTimeout(()=>e.style.display='none',3200)
 }
-return a;
+function confirmTwice(b,cb){
+ if(b.dataset.armed==='1'){clearTimeout(b._timer);b.textContent=b.dataset.original;delete b.dataset.armed;cb();return}
+ b.dataset.original=b.textContent;b.dataset.armed='1';b.textContent='Clique novamente para confirmar';
+ b._timer=setTimeout(()=>{b.textContent=b.dataset.original;delete b.dataset.armed},4000)
 }
-
-// Calcula automaticamente os três tipos de prêmio.
-function prizeCounts(n){
-const p70=Math.round(n*.20);
-const p60=Math.round(n*.30);
-return {50:n-p70-p60,60:p60,70:p70};
+function addRow(name='',sales='',phone=''){
+ const d=document.createElement('div');d.className='row';
+ d.innerHTML='<input class="sellerName" aria-label="Nome do vendedor" placeholder="Nome do vendedor" maxlength="80"><input class="sellerSales" aria-label="Faturamento em reais" type="number" min="0" step="1000" placeholder="Faturamento"><input class="sellerPhone" aria-label="WhatsApp do vendedor" type="tel" placeholder="WhatsApp (DDD)"><button class="secondary remove" type="button" title="Remover vendedor">×</button>';
+ d.querySelector('.sellerName').value=name;d.querySelector('.sellerSales').value=sales;d.querySelector('.sellerPhone').value=phone;$('sellerRows').appendChild(d)
 }
-
-function makePool(r){
-const c=prizeCounts(total(r));
-r.pool=shuffle([
-...Array(c[50]).fill(50),
-...Array(c[60]).fill(60),
-...Array(c[70]).fill(70)
-]);
-r.pos=0;
-}
-
-function note(m){alert(m)}
-
-function addRow(name='',sales=''){
-const d=document.createElement('div');
-d.className='row';
-d.innerHTML='<input class="sellerName" placeholder="Nome do vendedor" maxlength="80">'+
-'<input class="sellerSales" type="number" min="0" step="1000" placeholder="Faturamento">'+
-'<button class="secondary remove" type="button">×</button>';
-d.querySelector('.sellerName').value=name;
-d.querySelector('.sellerSales').value=sales;
-$('sellerRows').append(d);
-}
-
 function fillSelect(id){
-const s=$('sellerSelect');
-s.innerHTML='';
-R().people.forEach(p=>s.add(new Option(p.name+' — '+p.count+' bexiga(s)',p.id)));
-if(id!=null)s.value=String(id);
+ const s=$('sellerSelect');s.innerHTML='';
+ if(!R().people.length){s.add(new Option('Cadastre os vendedores primeiro',''));return}
+ R().people.forEach(p=>s.add(new Option(p.name+' — '+p.count+' bexiga(s)',p.id)));
+ if(id!=null&&R().people.some(p=>p.id===String(id)))s.value=String(id)
 }
-
-function selected(){
-return R().people.find(p=>p.id===$('sellerSelect').value)||R().people[0]||null;
+function selectedPerson(){return R().people.find(p=>p.id===$('sellerSelect').value)||R().people[0]||null}
+function renderHistory(){
+ const h=R().history;
+ $('history').innerHTML=h.length?h.map(x=>'<div class="historyrow"><span>'+esc(x.name)+'<br><small class="muted">'+esc(x.time)+'</small></span><strong>'+money(x.prize)+'</strong></div>').join(''):'<span class="muted">Nenhum prêmio sorteado.</span>'
 }
-
+function renderSellerShare(){
+ const r=R();
+ $('sellerShare').innerHTML=r.people.length?r.people.map(p=>{
+  const prizes=r.history.filter(x=>x.name===p.name),sum=prizes.reduce((a,x)=>a+Number(x.prize||0),0);
+  const phone=String(p.phone||'').replace(/\D/g,''),ready=phone.length>=10&&p.count>0;
+  return '<div class="historyrow"><span><strong>'+esc(p.name)+'</strong><br><small class="muted">'+(prizes.length?p.done+'/'+p.count+' bexiga(s) • resultado local: '+money(sum):p.count+' bexiga(s) • aguardando sorteio')+'</small></span><button class="primary smallbtn sendLink" type="button" data-seller="'+esc(p.id)+'" '+(ready?'':'disabled')+'>Enviar link</button></div>'
+ }).join(''):'<span class="muted">Gere as bexigas para visualizar os vendedores.</span>'
+}
+function renderPool(){
+ const r=R(),c=prizeCounts(total(r)),left={50:0,60:0,70:0};
+ r.pool.slice(r.pos).forEach(v=>left[v]=(left[v]||0)+1);
+ [50,60,70].forEach(v=>$('pr'+v).textContent='restam '+left[v]+' de '+c[v])
+}
+function renderPast(){
+ const closed=S.rounds.filter(r=>r.closed);$('pastCard').style.display=closed.length?'block':'none';
+ $('past').innerHTML=closed.map(r=>'<div class="historyrow"><span>'+esc(r.name)+'<br><small class="muted">'+total(r)+' bexiga(s) • '+r.history.length+' prêmio(s)</small></span><strong>'+money(paid(r))+'</strong></div>').join('')
+}
 function render(){
-const r=R(),p=selected(),box=$('balloons');
-box.innerHTML='';
-$('statSellers').textContent=r.people.length;
-$('statBalloons').textContent=total(r);
-$('statPaid').textContent=r.history.length;
-$('totalMoney').textContent='Total: '+money(paid(r));
-
-const c=prizeCounts(total(r)),rem={50:0,60:0,70:0};
-r.pool.slice(r.pos).forEach(v=>rem[v]++);
-[50,60,70].forEach(v=>$('pr'+v).textContent='Restam '+rem[v]+' de '+c[v]);
-
-$('history').innerHTML=r.history.length?
-r.history.map(h=>'<div class="historyrow"><span>'+esc(h.name)+'<br><small class="muted">'+esc(h.time)+'</small></span><strong>'+money(h.prize)+'</strong></div>').join(''):
-'<span class="muted">Nenhum prêmio sorteado.</span>';
-
-const closed=S.rounds.filter(x=>x.closed);
-$('pastCard').style.display=closed.length?'block':'none';
-$('past').innerHTML=closed.map(x=>'<div class="historyrow"><span>'+esc(x.name)+'<br><small>'+total(x)+' bexigas • '+x.history.length+' prêmios</small></span><strong>'+money(paid(x))+'</strong></div>').join('');
-
-if(!p){
-box.textContent='Cadastre os vendedores para começar.';
-$('remaining').textContent='Aguardando cadastro';
-return;
+ const r=R(),p=selectedPerson(),area=$('balloons');area.innerHTML='';
+ $('statSellers').textContent=r.people.length;$('statBalloons').textContent=total(r);$('statPaid').textContent=r.history.length;$('totalMoney').textContent='Total: '+money(paid(r));
+ renderHistory();renderSellerShare();renderPool();renderPast();
+ if(!p){area.innerHTML='<span class="muted">Cadastre os vendedores primeiro.</span>';$('remaining').textContent='Aguardando cadastro';return}
+ $('remaining').textContent=Math.max(0,p.count-p.done)+' bexiga(s) restante(s)';
+ if(!p.count){area.innerHTML='<span class="muted">Este vendedor ainda não conquistou bexigas. A meta começa em R$ 50 mil.</span>';return}
+ for(let i=0;i<p.count;i++){
+  const b=document.createElement('button'),color=colors[(i+Number(p.id.replace(/\D/g,'')||0))%colors.length];
+  b.type='button';b.className='balloon';b.style.background=color;b.style.setProperty('--tail',color);b.textContent=i<p.done?'✓':'?';b.disabled=i<p.done||r.pos>=r.pool.length;b.setAttribute('aria-label','Estourar bexiga '+(i+1));b.addEventListener('click',()=>pop(p.id));area.appendChild(b)
+ }
 }
-
-$('remaining').textContent=(p.count-p.done)+' bexiga(s) restante(s)';
-if(!p.count){
-box.textContent='Este vendedor ainda não atingiu R$ 50 mil.';
-return;
-}
-
-for(let i=0;i<p.count;i++){
-const b=document.createElement('button');
-const color=colors[i%colors.length];
-b.className='balloon';
-b.type='button';
-b.style.background=color;
-b.style.setProperty('--tail',color);
-b.textContent=i<p.done?'✓':'?';
-b.disabled=i<p.done||r.pos>=r.pool.length;
-b.onclick=()=>pop(p.id);
-box.append(b);
-}
-}
-
 function generate(){
-const r=R(),people=[];
-const rows=[...$('sellerRows').querySelectorAll('.row')];
-for(let i=0;i<rows.length;i++){
-const name=rows[i].querySelector('.sellerName').value.trim();
-const sales=Number(rows[i].querySelector('.sellerSales').value);
-if(!name){note('Informe o nome de todos os vendedores.');return}
-if(!Number.isFinite(sales)||sales<0){note('Informe um faturamento válido.');return}
-people.push({id:String(i),name,sales,count:Math.floor(sales/50000),done:0});
+ const r=R(),rows=[...$('sellerRows').querySelectorAll('.row')],people=[];
+ for(let i=0;i<rows.length;i++){
+  const name=rows[i].querySelector('.sellerName').value.trim(),sales=Number(rows[i].querySelector('.sellerSales').value);
+  if(!name){note('Informe o nome de todos os vendedores.');return}
+  if(!Number.isFinite(sales)||sales<0){note('Informe um faturamento válido para '+name+'.');return}
+  people.push({id:String(i),name,sales,phone:rows[i].querySelector('.sellerPhone').value.trim(),count:Math.floor(sales/50000),done:0})
+ }
+ if(!people.length){note('Cadastre pelo menos um vendedor.');return}
+ r.people=people;r.history=[];makePool(r);$('reveal').style.display='none';$('winner').textContent='';$('amount').textContent='';
+ fillSelect(people[0].id);render();save();note('Bexigas geradas. O sorteio está pronto!')
 }
-if(!people.length){note('Cadastre pelo menos um vendedor.');return}
-r.name=$('roundName').value.trim()||r.name;
-r.people=people;
-r.history=[];
-makePool(r);
-$('reveal').style.display='none';
-fillSelect(people[0].id);
-render();
-save();
-note('Bexigas geradas com sucesso!');
-}
-
 function pop(id){
-const r=R(),p=r.people.find(x=>x.id===id);
-if(!p||p.done>=p.count||r.pos>=r.pool.length)return;
-const prize=r.pool[r.pos++];
-p.done++;
-r.history.unshift({name:p.name,prize,time:new Date().toLocaleString('pt-BR')});
-$('winner').textContent=p.name;
-$('amount').textContent=money(prize);
-$('reveal').style.display='block';
-render();
-$('sellerSelect').value=p.id;
-save();
+ const r=R(),p=r.people.find(x=>x.id===String(id));if(!p||p.done>=p.count||r.pos>=r.pool.length)return;
+ const prize=r.pool[r.pos++];p.done++;r.history.unshift({name:p.name,prize,time:new Date().toLocaleString('pt-BR')});
+ $('winner').textContent=p.name;$('amount').textContent=money(prize);$('reveal').style.display='block';render();$('sellerSelect').value=p.id;save()
 }
-
-$('addSeller').onclick=()=>addRow();
-$('sellerRows').addEventListener('click',e=>{
-if(e.target.classList.contains('remove'))e.target.closest('.row').remove();
+$('addSeller').addEventListener('click',()=>addRow());
+$('sellerRows').addEventListener('click',e=>{if(e.target.classList.contains('remove'))e.target.closest('.row').remove()});
+$('roundName').addEventListener('input',()=>{R().name=$('roundName').value.trim()||('Rodada '+R().n);save()});
+$('generate').addEventListener('click',()=>{if(R().history.length)confirmTwice($('generate'),generate);else generate()});
+$('sellerSelect').addEventListener('change',()=>{$('reveal').style.display='none';render()});
+$('reset').addEventListener('click',()=>confirmTwice($('reset'),()=>{
+ const r=R();r.people.forEach(p=>p.done=0);r.history=[];makePool(r);$('reveal').style.display='none';render();save();note('Sorteio reiniciado.')
+}));
+$('newRound').addEventListener('click',()=>confirmTwice($('newRound'),()=>{
+ const r=R();r.closed=true;const n=r.n+1,names=r.people.map(p=>({name:p.name,phone:p.phone||''}));
+ S.rounds.push({n,name:'Rodada '+n,people:[],pool:[],pos:0,history:[],closed:false});S.cur=S.rounds.length-1;
+ $('sellerRows').innerHTML='';names.forEach(p=>addRow(p.name,'',p.phone));$('roundName').value=R().name;$('reveal').style.display='none';fillSelect();render();save();note('Nova rodada criada. Informe o faturamento.')
+}));
+$('print').addEventListener('click',()=>window.print());
+$('export').addEventListener('click',()=>{
+ const rows=[['TIPO','Rodada','Vendedor','Faturamento (R$)','Bexigas conquistadas','Bexigas estouradas','Prêmio (R$)','Data e hora']];
+ S.rounds.forEach(r=>r.people.forEach(p=>{
+  const prizes=r.history.filter(x=>x.name===p.name),sum=prizes.reduce((a,x)=>a+Number(x.prize||0),0);
+  rows.push(['RESUMO',r.name,p.name,p.sales,p.count,p.done,sum,'']);
+  prizes.slice().reverse().forEach(x=>rows.push(['PRÊMIO',r.name,p.name,'','','',x.prize,x.time]))
+ }));
+ if(!S.rounds.some(r=>r.people.length)){note('Não há dados para gerar o relatório.');return}
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='relatorio-bexiga-premiada-tecnohold-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);note('Relatório CSV gerado.')
 });
-$('generate').onclick=()=>{
-if(R().history.length&&!confirm('Gerar novamente apagará os sorteios desta rodada. Continuar?'))return;
-generate();
-};
-$('roundName').onchange=()=>{R().name=$('roundName').value.trim()||R().name;save()};
-$('sellerSelect').onchange=()=>{$('reveal').style.display='none';render()};
-$('reset').onclick=()=>{
-if(!confirm('Deseja reiniciar o sorteio desta rodada?'))return;
-R().people.forEach(p=>p.done=0);
-R().history=[];
-makePool(R());
-$('reveal').style.display='none';
-render();save();
-};
-$('newRound').onclick=()=>{
-if(!confirm('Encerrar esta rodada e iniciar outra?'))return;
-const old=R();
-old.closed=true;
-const names=old.people.map(p=>p.name);
-const n=old.n+1;
-S.rounds.push({n,name:'Rodada '+n,people:[],pool:[],pos:0,history:[],closed:false});
-S.cur=S.rounds.length-1;
-$('sellerRows').innerHTML='';
-names.forEach(name=>addRow(name,''));
-$('roundName').value=R().name;
-$('reveal').style.display='none';
-fillSelect();
-render();save();
-note('Nova rodada criada. Informe o faturamento.');
-};
-$('print').onclick=()=>window.print();
-
-// GERA O CSV COM RESUMO DE VENDEDORES E CADA PRÊMIO SORTEADO.
-$('export').onclick=()=>{
-const rows=[['TIPO','Rodada','Vendedor','Faturamento (R$)','Bexigas conquistadas','Bexigas estouradas','Prêmio (R$)','Data e hora']];
-S.rounds.forEach(r=>{
-r.people.forEach(p=>{
-const prizes=r.history.filter(h=>h.name===p.name);
-const sum=prizes.reduce((s,h)=>s+h.prize,0);
-rows.push(['RESUMO',r.name,p.name,p.sales,p.count,p.done,sum,'']);
-prizes.slice().reverse().forEach(h=>{
-rows.push(['PRÊMIO',r.name,p.name,'','','',h.prize,h.time]);
+$('sellerShare').addEventListener('click',e=>{
+ const b=e.target.closest('.sendLink');if(!b)return;
+ const p=R().people.find(x=>x.id===b.dataset.seller);if(!p)return;
+ const phone=String(p.phone||'').replace(/\D/g,'');
+ if(phone.length<10){note('Informe o WhatsApp do vendedor com DDD.');return}
+ if(!p.count){note('Este vendedor ainda não conquistou bexigas.');return}
+ const url=new URL(location.href);url.search='';url.hash='';
+ url.searchParams.set('modo','vendedor');url.searchParams.set('nome',p.name);url.searchParams.set('vendas',String(p.sales));
+ url.searchParams.set('bexigas',String(p.count));url.searchParams.set('rodada',R().name);
+ url.searchParams.set('rh','5511992444915');url.searchParams.set('sessao',R().n+'-'+p.id+'-'+Date.now());
+ const msg=['Olá, '+p.name+'!','Você conquistou '+p.count+' bexiga(s) na campanha Bexiga Premiada — Tecnohold.','Abra seu link para realizar o sorteio:',url.toString()].join('\n');
+ window.open('https://wa.me/55'+phone.replace(/^55/, '')+'?text='+encodeURIComponent(msg),'_blank','noopener')
 });
-});
-});
-if(!S.rounds.some(r=>r.people.length)){
-note('Não existem dados para gerar o relatório.');
-return;
+function startSellerMode(){
+ const q=new URLSearchParams(location.search);if(q.get('modo')!=='vendedor')return false;
+ const name=q.get('nome')||'Vendedor',count=Math.max(0,Math.min(100,Number(q.get('bexigas'))||0));
+ const round=q.get('rodada')||'Campanha atual',rh=(q.get('rh')||'5511992444915').replace(/\D/g,'');
+ const session=q.get('sessao')||(name+'-'+round);
+ document.body.classList.add('seller-mode');
+ $('main').innerHTML=`
+ <section class="stats">
+  <div class="stat"><small>Vendedor</small><strong style="font-size:18px" id="sellerModeName"></strong></div>
+  <div class="stat"><small>Suas bexigas</small><strong id="sellerModeCount"></strong></div>
+  <div class="stat"><small>Já sorteadas</small><strong id="sellerModeDone">0</strong></div>
+ </section>
+ <section class="card">
+  <h2>Seu sorteio — ${esc(round)}</h2>
+  <p class="muted">Toque em cada bexiga para estourar e descobrir seu prêmio. Ao terminar, envie a devolutiva pelo WhatsApp.</p>
+  <div id="sellerBalloons" style="display:flex;justify-content:center;flex-wrap:wrap;gap:18px;min-height:170px;padding:20px 6px;background:var(--zone);border:1px dashed var(--line);border-radius:12px"></div>
+  <div id="sellerReveal" style="display:none;text-align:center;background:var(--rev);border:2px solid #e1b84d;border-radius:13px;padding:18px;margin-top:12px">
+   <div style="font-size:32px">🎉🏆🎈</div><div class="muted">PRÊMIO REVELADO</div><div id="sellerPrize" class="amount"></div>
+  </div>
+ </section>
+ <section class="card">
+  <div class="gamehead"><h2 style="margin:0">Seu resultado</h2><strong id="sellerTotal">Total: R$ 0</strong></div>
+  <div id="sellerHistory" class="history" style="margin-top:10px"></div>
+  <div class="actions"><button id="sendSellerResult" class="primary" type="button" disabled>Enviar resultado pelo WhatsApp</button></div>
+  <p class="muted">O WhatsApp abrirá com sua devolutiva pronta para encaminhar ao responsável pela campanha.</p>
+ </section><footer>TECNOHOLD • Bexiga Premiada</footer>`;
+ $('sellerModeName').textContent=name;$('sellerModeCount').textContent=count;
+ const key='bexiga-vendedor-'+session;let state;
+ try{state=JSON.parse(localStorage.getItem(key)||'null')}catch(e){state=null}
+ if(!state||!Array.isArray(state.pool)||state.pool.length!==count){
+  const high=Math.round(count*.20),mid=Math.round(count*.30);
+  state={pool:shuffle([...Array(count-high-mid).fill(50),...Array(mid).fill(60),...Array(high).fill(70)]),results:[]};
+  localStorage.setItem(key,JSON.stringify(state))
+ }
+ const cs=['#e83f58','#2684db','#18a66a','#efa52c','#9658ce','#ec65a6','#16a0a6'];
+ function paint(){
+  $('sellerModeDone').textContent=state.results.length;
+  $('sellerTotal').textContent='Total: '+money(state.results.reduce((a,x)=>a+x.prize,0));
+  $('sellerHistory').innerHTML=state.results.length?state.results.map((x,i)=>'<div class="historyrow"><span>Bexiga '+(i+1)+'</span><strong>'+money(x.prize)+'</strong></div>').join(''):'<span class="muted">Você ainda não estourou nenhuma bexiga.</span>';
+  $('sellerBalloons').innerHTML='';
+  for(let i=0;i<count;i++){
+   const b=document.createElement('button');b.type='button';b.className='balloon';b.style.background=cs[i%cs.length];b.style.setProperty('--tail',cs[i%cs.length]);b.textContent=i<state.results.length?'✓':'?';b.disabled=i<state.results.length;
+   b.addEventListener('click',()=>{
+    if(state.results.length>=count)return;
+    state.results.push({prize:state.pool[state.results.length]});localStorage.setItem(key,JSON.stringify(state));
+    $('sellerPrize').textContent=money(state.results[state.results.length-1].prize);$('sellerReveal').style.display='block';paint()
+   });$('sellerBalloons').appendChild(b)
+  }
+  $('sendSellerResult').disabled=state.results.length!==count||count===0
+ }
+ $('sendSellerResult').addEventListener('click',()=>{
+  if(state.results.length!==count||!count)return;
+  const sum=state.results.reduce((a,x)=>a+x.prize,0);
+  const lines=['🎈 BEXIGA PREMIADA — TECNOHOLD','Devolutiva do sorteio','Vendedor: '+name,'Rodada: '+round,'Bexigas sorteadas: '+state.results.length+'/'+count,'Prêmios: '+state.results.map(x=>money(x.prize)).join(', '),'TOTAL: '+money(sum),'Data: '+new Date().toLocaleString('pt-BR'),'Resultado realizado pelo próprio vendedor.'];
+  window.open('https://wa.me/'+rh+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')
+ });
+ paint();return true
 }
-const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
-const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download='relatorio-bexiga-premiada-tecnohold-'+new Date().toISOString().slice(0,10)+'.csv';
-document.body.append(a);
-a.click();
-a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),1500);
-note('Relatório CSV gerado e baixado!');
-};
-
+if(startSellerMode())return;
 S=load();
 if(S){
-const r=R();
-$('roundName').value=r.name;
-r.people.forEach(p=>addRow(p.name,p.sales));
-fillSelect(r.people[0]?.id);
-render();
+ const r=R();r.people.forEach(p=>addRow(p.name,p.sales,p.phone||''));$('roundName').value=r.name;fillSelect(r.people[0]?.id);render();save()
 }else{
-S={rounds:[{n:1,name:'Dezembro/2026',people:[],pool:[],pos:0,history:[],closed:false}],cur:0};
-[['Bruna',150000],['Marcelo',100000],['Natielle',50000],['Robert',200000],['Camila',60000]].forEach(x=>addRow(...x));
-generate();
+ S={rounds:[{n:1,name:'Dezembro/2026',people:[],pool:[],pos:0,history:[],closed:false}],cur:0};
+ [['Bruna',150000],['Marcelo',100000],['Natielle',50000],['Robert',200000],['Camila',60000]].forEach(([n,v])=>addRow(n,v));
+ $('roundName').value=R().name;generate()
 }
 })();
 </script>
